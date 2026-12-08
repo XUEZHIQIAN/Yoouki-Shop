@@ -151,6 +151,10 @@ public class OrderService {
 
     /** 管理端订单列表：支持关键词（订单号/手机号/姓名/商品）、状态、日期范围筛选 */
     public List<Order> listForAdmin(String keyword, String status, String startDate, String endDate) {
+        return orderMapper.selectList(buildOrderQuery(keyword, status, startDate, endDate));
+    }
+
+    private QueryWrapper<Order> buildOrderQuery(String keyword, String status, String startDate, String endDate) {
         QueryWrapper<Order> qw = new QueryWrapper<Order>().orderByDesc("create_time");
         if (!isBlank(keyword)) {
             String k = keyword.trim();
@@ -168,7 +172,22 @@ public class OrderService {
         if (!isBlank(endDate)) {
             qw.le("DATE(create_time)", endDate.trim());
         }
-        return orderMapper.selectList(qw);
+        return qw;
+    }
+
+    /** 管理端订单分页列表 */
+    public Map<String, Object> listForAdminPaged(String keyword, String status, String startDate, String endDate,
+                                                 int page, int size) {
+        com.baomidou.mybatisplus.extension.plugins.pagination.Page<Order> p =
+                new com.baomidou.mybatisplus.extension.plugins.pagination.Page<>(Math.max(1, page), Math.max(1, Math.min(size, 100)));
+        com.baomidou.mybatisplus.extension.plugins.pagination.Page<Order> result =
+                orderMapper.selectPage(p, buildOrderQuery(keyword, status, startDate, endDate));
+        Map<String, Object> m = new HashMap<>();
+        m.put("total", result.getTotal());
+        m.put("page", result.getCurrent());
+        m.put("size", result.getSize());
+        m.put("records", result.getRecords());
+        return m;
     }
 
     /** 导出 CSV（带 BOM，Excel 打开中文不乱码） */

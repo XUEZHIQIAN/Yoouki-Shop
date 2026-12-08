@@ -635,15 +635,33 @@
     return params.length ? '?' + params.join('&') : '';
   }
 
+  var orderPage = 1, orderTotal = 0;
+  var ORDER_SIZE = 10;
+
   function loadOrders() {
-    getJson('/api/admin/orders' + orderFilterQuery()).then(function (res) {
+    var q = orderFilterQuery();
+    getJson('/api/admin/orders' + q + (q ? '&' : '?') + 'page=' + orderPage + '&size=' + ORDER_SIZE).then(function (res) {
       if (res.code !== 200) return;
-      renderOrderTable(res.data || []);
+      var d = res.data || {};
+      orderTotal = d.total || 0;
+      renderOrderTable(d.records || []);
+      renderOrderPager();
     });
   }
 
-  el('orderFilterBtn').addEventListener('click', loadOrders);
-  el('orderKeyword').addEventListener('keydown', function (e) { if (e.key === 'Enter') loadOrders(); });
+  function renderOrderPager() {
+    var pages = Math.max(1, Math.ceil(orderTotal / ORDER_SIZE));
+    if (orderPage > pages) orderPage = pages;
+    el('orderPager').innerHTML =
+      '<button class="table-btn" id="orderPrev" ' + (orderPage <= 1 ? 'disabled' : '') + '>上一页</button>' +
+      '<span class="pager-info">第 ' + orderPage + ' / ' + pages + ' 页 · 共 ' + orderTotal + ' 条</span>' +
+      '<button class="table-btn" id="orderNext" ' + (orderPage >= pages ? 'disabled' : '') + '>下一页</button>';
+    el('orderPrev').addEventListener('click', function () { if (orderPage > 1) { orderPage--; loadOrders(); } });
+    el('orderNext').addEventListener('click', function () { if (orderPage < pages) { orderPage++; loadOrders(); } });
+  }
+
+  el('orderFilterBtn').addEventListener('click', function () { orderPage = 1; loadOrders(); });
+  el('orderKeyword').addEventListener('keydown', function (e) { if (e.key === 'Enter') { orderPage = 1; loadOrders(); } });
   el('exportOrdersBtn').addEventListener('click', function () {
     // 带 token 下载：用 fetch 拿 blob 再触发下载
     authFetch('/api/admin/orders/export' + orderFilterQuery()).then(function (r) { return r.blob(); }).then(function (blob) {

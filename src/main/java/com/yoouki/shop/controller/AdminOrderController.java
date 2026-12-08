@@ -22,11 +22,13 @@ public class AdminOrderController {
     private PaymentConfigService paymentConfigService;
 
     @GetMapping("/orders")
-    public Result<List<Order>> list(@RequestParam(required = false) String keyword,
+    public Result<Map<String, Object>> list(@RequestParam(required = false) String keyword,
                                     @RequestParam(required = false) String status,
                                     @RequestParam(required = false) String startDate,
-                                    @RequestParam(required = false) String endDate) {
-        return Result.ok(orderService.listForAdmin(keyword, status, startDate, endDate));
+                                    @RequestParam(required = false) String endDate,
+                                    @RequestParam(defaultValue = "1") int page,
+                                    @RequestParam(defaultValue = "10") int size) {
+        return Result.ok(orderService.listForAdminPaged(keyword, status, startDate, endDate, page, size));
     }
 
     @GetMapping("/orders/export")
