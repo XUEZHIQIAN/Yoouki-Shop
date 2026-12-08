@@ -15,10 +15,10 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     # 部署到阿里云后，把下面三项换成你自己的数据库信息
     url: jdbc:mysql://127.0.0.1:3306/yoouki_shop?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
-    username: root
-    password: wanghang
-    # username: yoouki
-    # password: Yoouki@2026
+    # username: root
+    # password: wanghang
+    username: yoouki
+    password: Yoouki@2026
   servlet:
     multipart:
       max-file-size: 10MB
