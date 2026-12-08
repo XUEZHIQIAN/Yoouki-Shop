@@ -2,6 +2,7 @@
   var state = {
     groups: [],
     activeCat: 'all',
+    view: '',
     keyword: '',
     whatsapp: '',
     telegram: '',
@@ -126,6 +127,7 @@
         state.activeCat = state.groups.length ? state.groups[0].seriesId : 'all';
       }
       renderCats();
+      renderViewTabs();
       renderCatalog();
     }).catch(function (e) {
       els.loading.textContent = '商品加载失败，请刷新重试';
@@ -146,17 +148,21 @@
   function renderCats() {
     var html = '';
     state.groups.forEach(function (g) {
-      html += '<button class="cat-btn' + (String(state.activeCat) === String(g.seriesId) ? ' active' : '') + '" data-id="' + g.seriesId + '">' + escapeHtml(g.seriesName) + '</button>';
+      html += '<button class="cat-btn' + (!state.view && String(state.activeCat) === String(g.seriesId) ? ' active' : '') + '" data-id="' + g.seriesId + '">' + escapeHtml(g.seriesName) + '</button>';
     });
-    html += '<button class="cat-btn' + (state.activeCat === 'fav' ? ' active' : '') + '" data-id="fav">♥ 我的收藏</button>';
-    html += '<button class="cat-btn' + (state.activeCat === 'recent' ? ' active' : '') + '" data-id="recent">🕘 最近浏览</button>';
     els.sideCats.innerHTML = html;
     els.sideCats.querySelectorAll('.cat-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         state.activeCat = btn.getAttribute('data-id');
-        renderCats();
-        renderCatalog();
+        state.view = '';
+        renderCats(); renderViewTabs(); renderCatalog();
       });
+    });
+  }
+
+  function renderViewTabs() {
+    document.querySelectorAll('.view-tab').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-view') === state.view);
     });
   }
 
@@ -250,11 +256,11 @@
   function renderCatalog() {
     els.loading.hidden = true;
     var list, title;
-    if (state.activeCat === 'fav') {
+    if (state.view === 'fav') {
       var ids = favList();
       list = allProducts().filter(function (p) { return ids.indexOf(p.id) >= 0; }).filter(matchKeyword);
       title = '我的收藏';
-    } else if (state.activeCat === 'recent') {
+    } else if (state.view === 'recent') {
       var rids = recentList();
       list = rids.map(function (id) { return allProducts().filter(function (p) { return p.id === id; })[0]; })
         .filter(Boolean).filter(matchKeyword);
@@ -280,6 +286,14 @@
   els.searchInput.addEventListener('input', function () {
     state.keyword = els.searchInput.value.trim();
     renderCatalog();
+  });
+
+  document.querySelectorAll('.view-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var v = btn.getAttribute('data-view');
+      state.view = (state.view === v) ? '' : v;
+      renderViewTabs(); renderCats(); renderCatalog();
+    });
   });
 
   // ---------- 弹窗 ----------
@@ -535,7 +549,7 @@
         e.preventDefault();
         var act = a.getAttribute('data-act');
         if (act === 'cats') { document.querySelector('.shop-side').scrollIntoView({ behavior: 'smooth' }); }
-        if (act === 'fav') { state.activeCat = 'fav'; renderCats(); renderCatalog(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        if (act === 'fav') { state.view = 'fav'; renderViewTabs(); renderCats(); renderCatalog(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
       });
     });
   }

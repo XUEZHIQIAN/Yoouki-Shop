@@ -60,6 +60,10 @@
 
   <!-- 右侧：商品 -->
   <main class="shop-main" id="catalog">
+    <div class="view-tabs">
+      <button class="view-tab" data-view="fav">♥ 我的收藏</button>
+      <button class="view-tab" data-view="recent">🕘 最近浏览</button>
+    </div>
     <div class="loading" id="loading">正在加载商品…</div>
     <div id="catalogBody"></div>
   </main>
@@ -124,7 +128,7 @@
       <p class="pay-tip">扫码付款后，请将付款截图 + 订单号通过 WhatsApp 发给我们，核实后尽快为您发货 / 开通</p>
       <a id="payWhatsappBtn" href="#" target="_blank" rel="noopener" class="confirm-btn whatsapp-confirm">通过 WhatsApp 发送付款凭证</a>
       <a id="payTgBtn" href="https://t.me/qiuye_x" target="_blank" rel="noopener" class="confirm-btn" style="background:linear-gradient(135deg,#2aabee,#229ed9);color:#fff;margin-top:12px;">通过 Telegram 发送付款凭证</a>
-      <button class="confirm-btn" id="paidBtn" style="margin-top:12px;background:var(--bg);color:var(--text);border:1px solid var(--border);">我已完成支付</button>
+      <button class="confirm-btn" id="paidBtn" style="margin-top:12px;background:#fdecec;color:#e0393e;border:1px solid #f5c2c2;">我已完成支付</button>
     </div>
 
     <div id="modalStepWaiting" hidden>

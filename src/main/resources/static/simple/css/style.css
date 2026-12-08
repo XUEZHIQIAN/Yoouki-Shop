@@ -211,7 +211,7 @@ button { font-family: inherit; cursor: pointer; }
 
 .order-no { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); margin: 0 0 2px; }
 .qr-img {
-  display: block; width: 190px; height: 190px; object-fit: contain;
+  display: block; width: 280px; height: 280px; object-fit: contain;
   background: #fff; border: 1px solid var(--border);
   border-radius: 10px; padding: 8px; margin: 14px auto;
 }
