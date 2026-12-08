@@ -63,6 +63,12 @@ public class AdminOrderController {
         return Result.ok();
     }
 
+    @DeleteMapping("/orders/{id}")
+    public Result<Void> delete(@PathVariable Long id) {
+        orderService.deleteOrder(id);
+        return Result.ok();
+    }
+
     public static class BatchOrderRequest {
         public List<Long> ids;
     }

@@ -693,6 +693,7 @@
             '<button class="table-btn btn-note" data-action="saveNote" data-id="' + o.id + '">保存备注</button>' +
             '<button class="table-btn" data-action="timeline" data-id="' + o.id + '">时间线</button>' +
             '<button class="table-btn" data-action="print" data-id="' + o.id + '">打印</button>' +
+            '<button class="table-btn danger" data-action="deleteOrder" data-id="' + o.id + '">删除</button>' +
           '</td>' +
         '</tr>'
       );
@@ -782,6 +783,14 @@
         if (action === 'print') {
           var op = lastOrders.filter(function (x) { return String(x.id) === String(id); })[0];
           if (op) printOrder(op);
+        }
+        if (action === 'deleteOrder') {
+          if (!confirm('确定删除该订单？删除后不可恢复。')) return;
+          del('/api/admin/orders/' + id).then(function (res) {
+            if (res.code !== 200) { alert(res.message); return; }
+            showToast('订单已删除');
+            loadOrders(); loadOrderBadge(); loadStatistics();
+          });
         }
       });
     });

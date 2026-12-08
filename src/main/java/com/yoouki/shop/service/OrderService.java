@@ -213,6 +213,13 @@ public class OrderService {
         orderMapper.updateById(update);
     }
 
+    /** 删除订单（管理端清理无用订单） */
+    public void deleteOrder(Long orderId) {
+        Order exist = orderMapper.selectById(orderId);
+        if (exist == null) throw new BizException("订单不存在");
+        orderMapper.deleteById(orderId);
+    }
+
     /** 按订单号查状态（前端轮询用，只返回基础信息） */
     public Map<String, Object> orderStatus(String orderNo) {
         if (isBlank(orderNo)) {
