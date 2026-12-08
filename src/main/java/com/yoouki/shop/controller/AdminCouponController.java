@@ -44,6 +44,9 @@ public class AdminCouponController {
         coupon.setId(id);
         coupon.setCode(coupon.getCode().trim().toUpperCase());
         couponMapper.updateById(coupon);
+        // 显式覆盖可空的过期时间，支持清空
+        couponMapper.update(null, new com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper<Coupon>()
+                .eq("id", id).set("expire_time", coupon.getExpireTime()));
         return Result.ok(couponMapper.selectById(id));
     }
 

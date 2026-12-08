@@ -146,6 +146,12 @@ public class ProductService {
         validate(product);
         product.setId(id);
         productMapper.updateById(product);
+        // updateById 默认忽略 null 字段；折扣三字段需显式覆盖，才能"清空折扣"
+        productMapper.update(null, new com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper<Product>()
+                .eq("id", id)
+                .set("sale_price", product.getSalePrice())
+                .set("sale_start", product.getSaleStart())
+                .set("sale_end", product.getSaleEnd()));
         return productMapper.selectById(id);
     }
 
