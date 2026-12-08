@@ -286,3 +286,11 @@ button { font-family: inherit; cursor: pointer; }
 .simple-search-row input:focus { outline: none; border-color: var(--accent); }
 
 .card-sales { font-size: 11px; color: var(--muted); }
+
+/* 查询结果快递单号行：单号+查询按钮并排 */
+.track-inline { display: inline-flex; align-items: center; gap: 8px; }
+.track-query-btn {
+  background: var(--accent); color: #fff; border: none;
+  font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; cursor: pointer;
+}
+.track-query-btn:hover { opacity: .9; }

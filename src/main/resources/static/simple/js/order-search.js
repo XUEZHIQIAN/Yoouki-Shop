@@ -90,6 +90,12 @@
         copyToClipboard(order.trackingNo.trim());
         showToast('快递单号已复制');
       };
+      var qbtn = document.getElementById('trackQueryBtn');
+      if (qbtn) {
+        qbtn.onclick = function () {
+          window.open('https://www.kuaidi100.com/chaxun?nu=' + encodeURIComponent(order.trackingNo.trim()), '_blank');
+        };
+      }
       els.trackingRow.hidden = false;
       els.trackingActions.hidden = false;
     } else {

@@ -47,7 +47,10 @@
       <div class="result-row"><span>下单时间</span><b id="rCreateTime"></b></div>
       <div class="result-row" id="trackingRow" hidden>
         <span>快递单号</span>
-        <b id="rTrackingNo" style="font-family:var(--font-mono);color:var(--accent);"></b>
+        <span class="track-inline">
+          <b id="rTrackingNo" style="font-family:var(--font-mono);color:var(--accent);"></b>
+          <button class="track-query-btn" id="trackQueryBtn" title="查询快递">🔍 查询</button>
+        </span>
       </div>
       <div class="tracking-actions" id="trackingActions" hidden>
         <a id="sfLink" href="https://www.sf-express.com/chn/sc" target="_blank" rel="noopener" class="submit-btn" style="display:inline-block;text-align:center;text-decoration:none;margin-top:12px;">📦 顺丰查物流</a>
