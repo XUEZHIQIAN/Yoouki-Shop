@@ -137,3 +137,8 @@ CREATE TABLE IF NOT EXISTS `setting` (
   `k` VARCHAR(50) PRIMARY KEY,
   `v` VARCHAR(500) DEFAULT ''
 ) COMMENT='系统设置';
+
+-- 性能索引
+ALTER TABLE `orders` ADD INDEX idx_status_time (pay_status, create_time);
+ALTER TABLE `orders` ADD INDEX idx_create_time (create_time);
+ALTER TABLE `product` ADD INDEX idx_status_sort (status, sort_order);

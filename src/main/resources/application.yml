@@ -3,6 +3,10 @@ server:
   error:
     whitelabel:
       enabled: false
+  compression:
+    enabled: true
+    mime-types: application/json,application/javascript,text/html,text/css,text/plain,image/svg+xml
+    min-response-size: 2048
 
 spring:
   sql:
@@ -19,6 +23,10 @@ spring:
     # password: wanghang
     username: yoouki
     password: Yoouki@2026
+    hikari:
+      maximum-pool-size: 8
+      minimum-idle: 2
+      connection-timeout: 5000
   servlet:
     multipart:
       max-file-size: 10MB
@@ -28,7 +36,8 @@ mybatis-plus:
   mapper-locations: classpath:mapper/*.xml
   configuration:
     map-underscore-to-camel-case: true
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    # 生产关闭 SQL 逐行 stdout 日志，减少 IO 开销
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
 
 # 自定义配置
 yoouki:

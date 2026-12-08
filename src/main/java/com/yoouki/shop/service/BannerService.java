@@ -15,9 +15,12 @@ public class BannerService {
     @Autowired
     private BannerMapper bannerMapper;
 
+    @Autowired
+    private CacheService cacheService;
+
     public List<Banner> listEnabled() {
-        return bannerMapper.selectList(new QueryWrapper<Banner>()
-                .eq("enabled", 1).orderByAsc("sort_order", "id"));
+        return cacheService.get("banners:enabled", () -> bannerMapper.selectList(new QueryWrapper<Banner>()
+                .eq("enabled", 1).orderByAsc("sort_order", "id")));
     }
 
     public List<Banner> listAll() {

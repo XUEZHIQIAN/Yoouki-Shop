@@ -22,6 +22,9 @@ public class AdminLogAspect {
     @Autowired
     private AdminLogService logService;
 
+    @Autowired
+    private com.yoouki.shop.service.CacheService cacheService;
+
     @Pointcut("within(com.yoouki.shop.controller.Admin*) && " +
             "(@annotation(org.springframework.web.bind.annotation.PostMapping) || " +
             " @annotation(org.springframework.web.bind.annotation.PutMapping) || " +
@@ -45,6 +48,7 @@ public class AdminLogAspect {
                 detail.append(s).append(' ');
             }
             logService.log(user, action, detail.toString().trim());
+            cacheService.invalidateAll();
         } catch (Exception ignore) {
             // 日志失败不影响业务
         }

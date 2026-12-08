@@ -22,9 +22,16 @@ public class ProductService {
     @Autowired
     private ProductSeriesMapper seriesMapper;
 
-    /** 前台：按系列分组的上架商品 */
+    @Autowired
+    private CacheService cacheService;
+
+    /** 前台：按系列分组的上架商品（缓存 60s） */
     public List<Map<String, Object>> listOnSaleGroupedBySeries() {
-        List<Product> products = productMapper.listOnSaleWithSeries();
+        return cacheService.get("products:grouped", this::loadGrouped);
+    }
+
+    private List<Map<String, Object>> loadGrouped() {
+        List<Product> products = productMapper.listOnSaleSlim();
         Map<Long, Map<String, Object>> groupMap = new LinkedHashMap<>();
         for (Product p : products) {
             groupMap.computeIfAbsent(p.getSeriesId(), id -> {
@@ -41,8 +48,12 @@ public class ProductService {
         return new java.util.ArrayList<>(groupMap.values());
     }
 
-    /** 前台：根据ID查单个上架商品（带系列名） */
+    /** 前台：根据ID查单个上架商品（带系列名，缓存 60s） */
     public Product getById(Long id) {
+        return cacheService.get("product:" + id, () -> loadById(id));
+    }
+
+    private Product loadById(Long id) {
         Product product = productMapper.selectById(id);
         if (product == null || product.getStatus() == null || product.getStatus() != 1) {
             throw new BizException("商品不存在或已下架");

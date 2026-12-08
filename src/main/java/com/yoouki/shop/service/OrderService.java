@@ -33,6 +33,9 @@ public class OrderService {
     @Autowired
     private SettingService settingService;
 
+    @Autowired
+    private CacheService cacheService;
+
     /** 买家下单（含收件信息、购买份数、优惠码）：生成订单号，等待线下扫码支付后联系确认 */
     public Order createOrder(Long productId, String payMethod, String contact,
                               String buyerName, String buyerPhone, String buyerAddress,
@@ -293,12 +296,12 @@ public class OrderService {
 
     /** 近 N 天订单/收款趋势 */
     public List<Map<String, Object>> trend(int days) {
-        return orderMapper.selectTrend(Math.max(1, Math.min(days, 90)));
+        return cacheService.get("trend:" + days, () -> orderMapper.selectTrend(Math.max(1, Math.min(days, 90))));
     }
 
     /** 客户管理：按手机号聚合消费 */
     public List<Map<String, Object>> customers() {
-        return orderMapper.selectCustomers();
+        return cacheService.get("customers", () -> orderMapper.selectCustomers());
     }
 
     public void cancel(Long orderId) {
@@ -320,6 +323,10 @@ public class OrderService {
 
     /** 订单统计：总览 + 今日已付款 */
     public Map<String, Object> getStatistics(String startDate, String endDate) {
+        return cacheService.get("stats:" + startDate + ":" + endDate, () -> loadStatistics(startDate, endDate));
+    }
+
+    private Map<String, Object> loadStatistics(String startDate, String endDate) {
         Map<String, Object> overall = orderMapper.selectOrderStatistics(startDate, endDate);
         Map<String, Object> today = orderMapper.selectTodayStatistics();
         Map<String, Object> result = new HashMap<>(overall);

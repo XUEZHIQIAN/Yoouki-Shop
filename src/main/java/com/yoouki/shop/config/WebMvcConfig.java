@@ -34,4 +34,15 @@ public class WebMvcConfig implements WebMvcConfigurer {
         registry.addViewController("/simple").setViewName("redirect:/simple/index.html");
         registry.addViewController("/simple/").setViewName("redirect:/simple/index.html");
     }
+
+    /** 为 API 响应加 ETag，重复请求命中 304，减少传输 */
+    @org.springframework.context.annotation.Bean
+    public org.springframework.boot.web.servlet.FilterRegistrationBean<org.springframework.web.filter.ShallowEtagHeaderFilter> etagFilter() {
+        org.springframework.boot.web.servlet.FilterRegistrationBean<org.springframework.web.filter.ShallowEtagHeaderFilter> bean =
+                new org.springframework.boot.web.servlet.FilterRegistrationBean<>();
+        bean.setFilter(new org.springframework.web.filter.ShallowEtagHeaderFilter());
+        bean.addUrlPatterns("/api/*");
+        bean.setOrder(1);
+        return bean;
+    }
 }

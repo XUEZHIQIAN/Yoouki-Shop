@@ -20,11 +20,14 @@ public class ContentService {
     @Autowired
     private ArticleMapper articleMapper;
 
+    @Autowired
+    private CacheService cacheService;
+
     // ---------- 公告 ----------
     public List<Notice> listEnabledNotices() {
-        return noticeMapper.selectList(new QueryWrapper<Notice>()
+        return cacheService.get("notices:enabled", () -> noticeMapper.selectList(new QueryWrapper<Notice>()
                 .eq("enabled", 1)
-                .orderByAsc("sort_order", "id"));
+                .orderByAsc("sort_order", "id")));
     }
 
     public List<Notice> listAllNotices() {
@@ -56,9 +59,9 @@ public class ContentService {
 
     // ---------- 博客 ----------
     public List<Article> listEnabledArticles() {
-        return articleMapper.selectList(new QueryWrapper<Article>()
+        return cacheService.get("articles:enabled", () -> articleMapper.selectList(new QueryWrapper<Article>()
                 .eq("enabled", 1)
-                .orderByDesc("create_time", "id"));
+                .orderByDesc("create_time", "id")));
     }
 
     public List<Article> listAllArticles() {
@@ -66,6 +69,10 @@ public class ContentService {
     }
 
     public Article getArticle(Long id) {
+        return cacheService.get("article:" + id, () -> loadArticle(id));
+    }
+
+    private Article loadArticle(Long id) {
         Article a = articleMapper.selectById(id);
         if (a == null || a.getEnabled() == null || a.getEnabled() != 1) {
             throw new BizException("文章不存在或未发布");
