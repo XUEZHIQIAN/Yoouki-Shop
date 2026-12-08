@@ -1,0 +1,40 @@
+server:
+  port: 8080
+  error:
+    whitelabel:
+      enabled: false
+
+spring:
+  sql:
+    init:
+      # 首次部署设为 always 会自动执行 schema.sql / data.sql 建表和填充数据
+      # 建好之后请改回 never，避免重启时重复执行报错
+      mode: never
+      continue-on-error: true
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 部署到阿里云后，把下面三项换成你自己的数据库信息
+    url: jdbc:mysql://127.0.0.1:3306/yoouki_shop?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: wanghang
+    # username: yoouki
+    # password: Yoouki@2026
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 自定义配置
+yoouki:
+  # JWT 密钥，部署前务必修改成随机字符串
+  jwt-secret: "yoouki-shop-please-change-this-secret-key-before-deploy-123456"
+  jwt-expire-hours: 12
+  # 隐藏管理员入口路径片段，部署前建议自己改一个不容易猜到的值
+  admin-entry: "x7q9k2"
+  whatsapp: "+64220950619"

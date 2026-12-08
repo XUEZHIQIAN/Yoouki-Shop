@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文章 · Yoouki 通信卡商城</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="shop-body">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">YOOUKI<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="main-nav">
+      <a href="/">🏠 首页</a>
+      <a href="blog.html" class="active">📝 博客</a>
+      <a href="notice.html">🪧 公告</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="ghost-link" href="blog.html">← 返回博客</a>
+    </div>
+  </div>
+</header>
+
+<main class="content-page article-page">
+  <div class="loading" id="articleLoading">正在加载文章…</div>
+  <article class="article-wrap" id="articleWrap" hidden>
+    <div class="blog-date" id="articleDate"></div>
+    <h1 class="article-title" id="articleTitle"></h1>
+    <div class="article-content" id="articleContent"></div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="brand-name footer-brand">YOOUKI<span class="brand-dot">.</span></div>
+    <p class="footer-note">© Yoouki 通信卡商城</p>
+  </div>
+</footer>
+
+<script src="js/article.js"></script>
+</body>
+</html>

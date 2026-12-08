@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='18' width='4' height='10' rx='2' fill='%234ce0b3'/><rect x='11' y='12' width='4' height='16' rx='2' fill='%234ce0b3'/><rect x='18' y='6' width='4' height='22' rx='2' fill='%234ce0b3'/><rect x='25' y='2' width='4' height='26' rx='2' fill='%235ee1e6'/></svg>">
+<title>查询订单 · Yoouki 手机卡商城</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      YOOUKI<span class="brand-dot">.</span>
+    </a>
+    <nav class="main-nav">
+      <a href="/">首页</a>
+      <a href="order-search.html" class="active">查询订单</a>
+    </nav>
+  </div>
+</header>
+
+<main class="search-wrap">
+  <div class="search-card">
+    <h2 class="search-title">查询订单 / 物流</h2>
+    <p class="search-sub">请输入订单号和下单时填写的手机号（或后4位），查询订单详情及物流信息</p>
+    <label class="field-label">订单号</label>
+    <input class="field-input" id="orderNoInput" type="text" placeholder="例如：YK1729...">
+    <label class="field-label">手机号</label>
+    <input class="field-input" id="phoneInput" type="tel" placeholder="手机号或后4位">
+    <button class="search-btn" id="searchBtn">🔍 查询订单</button>
+    <p class="search-error" id="searchError" hidden></p>
+
+    <div class="result-card" id="resultCard" hidden>
+      <div class="result-row"><span>订单号</span><b id="rOrderNo"></b></div>
+      <div class="result-row"><span>商品</span><b id="rProductName"></b></div>
+      <div class="result-row"><span>数量</span><b id="rQuantity"></b></div>
+      <div class="result-row"><span>优惠码</span><b id="rCoupon"></b></div>
+      <div class="result-row"><span>金额</span><b id="rPrice"></b></div>
+      <div class="result-row"><span>支付方式</span><b id="rPayMethod"></b></div>
+      <div class="result-row"><span>收货人</span><b id="rBuyerName"></b></div>
+      <div class="result-row"><span>收货地址</span><b id="rBuyerAddress"></b></div>
+      <div class="result-row"><span>状态</span><b id="rStatus" class="status-badge"></b></div>
+      <div class="result-row"><span>下单时间</span><b id="rCreateTime"></b></div>
+      <div class="result-row" id="trackingRow" hidden>
+        <span>快递单号</span>
+        <b id="rTrackingNo" style="font-family:var(--font-mono);color:var(--accent);"></b>
+      </div>
+      <div class="tracking-actions" id="trackingActions" hidden>
+        <a id="sfLink" href="https://www.sf-express.com/chn/sc" target="_blank" rel="noopener" class="submit-btn" style="display:inline-block;text-align:center;text-decoration:none;margin-top:12px;">📦 顺丰查物流</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>© Yoouki 手机卡商城</p>
+</footer>
+
+<script src="js/order-search.js"></script>
+</body>
+</html>

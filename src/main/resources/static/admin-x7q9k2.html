@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='18' width='4' height='10' rx='2' fill='%234ce0b3'/><rect x='11' y='12' width='4' height='16' rx='2' fill='%234ce0b3'/><rect x='18' y='6' width='4' height='22' rx='2' fill='%234ce0b3'/><rect x='25' y='2' width='4' height='26' rx='2' fill='%235ee1e6'/></svg>">
+<title>后台管理</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+<!-- 登录界面 -->
+<div class="login-screen" id="loginScreen">
+  <form class="login-card" id="loginForm">
+    <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h1 class="login-title">Yoouki 后台管理</h1>
+    <input class="admin-input" id="loginUsername" type="text" placeholder="账号" autocomplete="username" required>
+    <input class="admin-input" id="loginPassword" type="password" placeholder="密码" autocomplete="current-password" required>
+    <button class="confirm-btn" type="submit">登录</button>
+    <p class="login-error" id="loginError" hidden></p>
+  </form>
+</div>
+
+<!-- 后台主界面 -->
+<div class="admin-shell" id="adminShell" hidden>
+  <aside class="admin-sidebar">
+    <div class="brand-name" style="margin-bottom:32px;">YOOUKI<span class="brand-dot">.</span> <span style="font-size:12px;color:var(--muted);font-weight:400;">后台</span></div>
+    <nav class="admin-nav">
+      <button class="admin-nav-item active" data-tab="statistics">数据统计</button>
+      <button class="admin-nav-item" data-tab="products">商品管理</button>
+      <button class="admin-nav-item" data-tab="series">分类管理</button>
+      <button class="admin-nav-item" data-tab="orders">订单管理<span class="nav-badge" id="orderBadge" hidden></span></button>
+      <button class="admin-nav-item" data-tab="notices">公告管理</button>
+      <button class="admin-nav-item" data-tab="articles">博客管理</button>
+      <button class="admin-nav-item" data-tab="coupons">优惠码</button>
+      <button class="admin-nav-item" data-tab="logs">操作日志</button>
+      <button class="admin-nav-item" data-tab="customers">客户管理</button>
+      <button class="admin-nav-item" data-tab="banners">轮播图</button>
+      <button class="admin-nav-item" data-tab="backups">数据备份</button>
+      <button class="admin-nav-item" data-tab="payment">收款设置</button>
+      <button class="admin-nav-item" data-tab="account">账号设置</button>
+    </nav>
+    <button class="logout-btn" id="logoutBtn">退出登录</button>
+  </aside>
+
+  <main class="admin-main">
+
+    <!-- 数据统计 -->
+    <section class="admin-panel" id="panel-statistics">
+      <div class="panel-head"><h2>数据统计</h2></div>
+      <div class="stat-filter">
+        <div class="stat-date-inputs">
+          <label>开始日期 <input class="admin-input" type="date" id="statStartDate"></label>
+          <label>结束日期 <input class="admin-input" type="date" id="statEndDate"></label>
+        </div>
+        <div class="stat-quick-btns">
+          <button class="table-btn" data-range="all">全部</button>
+          <button class="table-btn" data-range="today">今日</button>
+          <button class="table-btn" data-range="week">近7天</button>
+          <button class="table-btn" data-range="month">本月</button>
+        </div>
+      </div>
+      <div class="stat-grid" id="statGrid">
+        <div class="stat-card"><div class="stat-value" id="statTotalOrders">–</div><div class="stat-label">总订单数</div></div>
+        <div class="stat-card"><div class="stat-value" id="statPaidOrders">–</div><div class="stat-label">已付款订单</div></div>
+        <div class="stat-card"><div class="stat-value" id="statPendingOrders">–</div><div class="stat-label">待付款订单</div></div>
+        <div class="stat-card"><div class="stat-value" id="statCancelledOrders">–</div><div class="stat-label">已取消订单</div></div>
+        <div class="stat-card accent"><div class="stat-value" id="statPaidAmount">–</div><div class="stat-label">已支付金额</div></div>
+        <div class="stat-card"><div class="stat-value" id="statPendingAmount">–</div><div class="stat-label">待支付金额</div></div>
+        <div class="stat-card"><div class="stat-value" id="statTotalAmount">–</div><div class="stat-label">订单总金额</div></div>
+        <div class="stat-card accent"><div class="stat-value" id="statTodayPaidAmount">–</div><div class="stat-label">今日已收款</div></div>
+        <div class="stat-card"><div class="stat-value" id="statRefundedAmount">–</div><div class="stat-label">退款金额</div></div>
+      </div>
+      <div class="trend-head">
+        <h3>订单 / 收款趋势</h3>
+        <div class="stat-quick-btns">
+          <button class="table-btn active" data-trend="7">近7天</button>
+          <button class="table-btn" data-trend="30">近30天</button>
+        </div>
+      </div>
+      <div class="trend-chart" id="trendChart"></div>
+    </section>
+
+    <!-- 商品管理 -->
+    <section class="admin-panel" id="panel-products">
+      <div class="panel-head">
+        <h2>商品管理</h2>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <label class="checkbox-row" style="font-size:12px;"><input type="checkbox" id="autoOffToggle"> 售罄自动下架</label>
+          <button class="table-btn" id="exportProductsBtn">导出CSV</button>
+          <button class="table-btn" id="importProductsBtn">导入CSV</button>
+          <input type="file" id="importProductsFile" accept=".csv" hidden>
+          <button class="table-btn" id="saveProductOrderBtn">保存顺序</button>
+          <button class="confirm-btn small" id="addProductBtn">+ 新增商品</button>
+        </div>
+      </div>
+      <div class="batch-bar">
+        <label class="checkbox-row"><input type="checkbox" id="selectAllProducts"> 全选</label>
+        <button class="table-btn" id="batchOnBtn">批量上架</button>
+        <button class="table-btn" id="batchOffBtn">批量下架</button>
+        <button class="table-btn danger" id="batchDelBtn">批量删除</button>
+        <select class="admin-input" id="priceMode" style="width:110px;">
+          <option value="percent">按百分比</option>
+          <option value="add">加减金额</option>
+        </select>
+        <input class="admin-input" id="priceValue" type="number" step="0.01" style="width:90px;" placeholder="90 或 -5">
+        <button class="table-btn" id="batchPriceBtn">批量改价</button>
+      </div>
+      <table class="admin-table" id="productTable">
+        <thead>
+          <tr><th style="width:34px;"></th><th></th><th>系列</th><th>名称</th><th>规格</th><th>价格</th><th>库存</th><th>销量</th><th>标记</th><th>状态</th><th>操作</th></tr>
+        </thead>
+        <tbody id="productTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 分类管理 -->
+    <section class="admin-panel" id="panel-series" hidden>
+      <div class="panel-head">
+        <h2>分类管理</h2>
+        <button class="confirm-btn small" id="saveSeriesOrderBtn">保存顺序</button>
+      </div>
+      <p style="color:var(--muted);font-size:12.5px;margin:0 0 12px;">拖动行可调整顺序，改完点「保存顺序」。越靠上越优先展示。</p>
+      <div class="inline-form">
+        <input class="admin-input" id="newSeriesName" type="text" placeholder="新系列名称，如：日本eSIM系列">
+        <button class="confirm-btn small" id="addSeriesBtn">添加系列</button>
+      </div>
+      <table class="admin-table" id="seriesTable">
+        <thead><tr><th style="width:40px;"></th><th>ID</th><th>系列名称</th><th>操作</th></tr></thead>
+        <tbody id="seriesTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 订单管理 -->
+    <section class="admin-panel" id="panel-orders" hidden>
+      <div class="panel-head">
+        <h2>订单管理</h2>
+        <button class="confirm-btn small" id="exportOrdersBtn">导出 CSV</button>
+      </div>
+      <div class="order-filter">
+        <input class="admin-input" id="orderKeyword" type="search" placeholder="订单号 / 手机号 / 姓名 / 商品">
+        <select class="admin-input" id="orderStatus">
+          <option value="">全部状态</option>
+          <option value="PENDING">待付款</option>
+          <option value="PAID">已付款</option>
+          <option value="CANCELLED">已取消</option>
+        </select>
+        <input class="admin-input" id="orderStart" type="date">
+        <input class="admin-input" id="orderEnd" type="date">
+        <button class="table-btn" id="orderFilterBtn">筛选</button>
+      </div>
+      <div class="batch-bar">
+        <label class="checkbox-row"><input type="checkbox" id="selectAllOrders"> 全选</label>
+        <button class="table-btn btn-paid" id="batchPaidBtn">批量已付款</button>
+        <button class="table-btn btn-cancel" id="batchCancelBtn">批量取消</button>
+      </div>
+      <table class="admin-table" id="orderTable">
+        <thead><tr><th></th><th>订单号</th><th>商品</th><th>金额</th><th>收货信息</th><th>快递单号</th><th>备注</th><th>状态</th><th>下单时间</th><th>操作</th></tr></thead>
+        <tbody id="orderTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 公告管理 -->
+    <section class="admin-panel" id="panel-notices" hidden>
+      <div class="panel-head">
+        <h2>公告管理</h2>
+        <button class="confirm-btn small" id="addNoticeBtn">+ 新增公告</button>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>标题</th><th>内容</th><th>状态</th><th>排序</th><th>操作</th></tr></thead>
+        <tbody id="noticeTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 博客管理 -->
+    <section class="admin-panel" id="panel-articles" hidden>
+      <div class="panel-head">
+        <h2>博客管理</h2>
+        <button class="confirm-btn small" id="addArticleBtn">+ 新增文章</button>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>标题</th><th>摘要</th><th>状态</th><th>创建时间</th><th>操作</th></tr></thead>
+        <tbody id="articleTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 优惠码 -->
+    <section class="admin-panel" id="panel-coupons" hidden>
+      <div class="panel-head">
+        <h2>优惠码管理</h2>
+        <button class="confirm-btn small" id="addCouponBtn">+ 新增优惠码</button>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>优惠码</th><th>折扣率</th><th>已用/限次</th><th>门槛</th><th>过期</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody id="couponTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 操作日志 -->
+    <section class="admin-panel" id="panel-logs" hidden>
+      <div class="panel-head"><h2>操作日志</h2></div>
+      <table class="admin-table">
+        <thead><tr><th>时间</th><th>管理员</th><th>操作</th><th>详情</th></tr></thead>
+        <tbody id="logTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 客户管理 -->
+    <section class="admin-panel" id="panel-customers" hidden>
+      <div class="panel-head"><h2>客户管理</h2></div>
+      <table class="admin-table">
+        <thead><tr><th>手机号</th><th>姓名</th><th>订单数</th><th>已付款</th><th>累计消费</th><th>最近下单</th></tr></thead>
+        <tbody id="customerTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 轮播图 -->
+    <section class="admin-panel" id="panel-banners" hidden>
+      <div class="panel-head">
+        <h2>首页轮播图</h2>
+        <button class="confirm-btn small" id="addBannerBtn">+ 新增轮播图</button>
+      </div>
+      <table class="admin-table">
+        <thead><tr><th>预览</th><th>链接</th><th>排序</th><th>状态</th><th>操作</th></tr></thead>
+        <tbody id="bannerTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 数据备份 -->
+    <section class="admin-panel" id="panel-backups" hidden>
+      <div class="panel-head">
+        <h2>数据备份</h2>
+        <button class="confirm-btn small" id="manualBackupBtn">立即备份</button>
+      </div>
+      <p style="color:var(--muted);font-size:12.5px;margin:0 0 14px;">每天凌晨 3:00 自动备份，保留最近 7 份，存放于 backups/ 目录。</p>
+      <table class="admin-table">
+        <thead><tr><th>文件名</th><th>大小</th><th>时间</th></tr></thead>
+        <tbody id="backupTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- 收款设置 -->
+    <section class="admin-panel" id="panel-payment" hidden>
+      <div class="panel-head"><h2>收款设置</h2></div>
+      <div class="payment-form">
+        <div class="upload-block">
+          <p class="modal-label">支付宝收款码</p>
+          <img class="qr-preview" id="alipayPreview" src="" hidden>
+          <input type="file" id="alipayFile" accept="image/*">
+        </div>
+        <div class="upload-block">
+          <p class="modal-label">微信收款码</p>
+          <img class="qr-preview" id="wechatPreview" src="" hidden>
+          <input type="file" id="wechatFile" accept="image/*">
+        </div>
+        <p class="modal-label">WhatsApp 号码（含国家区号，如 +64220950619）</p>
+        <input class="admin-input" id="whatsappInput" type="text">
+        <p class="modal-label">Telegram 用户名（如 qiuye_x）</p>
+        <input class="admin-input" id="telegramInput" type="text">
+        <button class="confirm-btn small" id="savePaymentBtn">保存收款设置</button>
+      </div>
+    </section>
+
+    <!-- 账号设置 -->
+    <section class="admin-panel" id="panel-account" hidden>
+      <div class="panel-head"><h2>修改密码</h2></div>
+      <div class="payment-form">
+        <input class="admin-input" id="oldPasswordInput" type="password" placeholder="原密码">
+        <input class="admin-input" id="newPasswordInput" type="password" placeholder="新密码（至少6位）">
+        <button class="confirm-btn small" id="changePasswordBtn">保存新密码</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- 商品编辑弹窗 -->
+<div class="modal-mask" id="productModal" hidden>
+  <div class="modal"><div class="modal-scroll">
+    <h3 class="modal-title" id="productModalTitle">新增商品</h3>
+    <div class="edit-form">
+      <label>所属系列</label>
+      <select class="admin-input" id="pSeriesId"></select>
+      <label>商品名称</label>
+      <input class="admin-input" id="pName" type="text">
+      <label>规格说明</label>
+      <input class="admin-input" id="pSpec" type="text" placeholder="如：365天，已激活">
+      <label>价格（0 表示售罄/暂不可购买）</label>
+      <input class="admin-input" id="pPrice" type="number" step="0.01" min="0">
+      <label>库存（-1 表示不限库存）</label>
+      <input class="admin-input" id="pStock" type="number" value="-1">
+      <label>限时折扣价（选填，留空=无折扣）</label>
+      <input class="admin-input" id="pSalePrice" type="number" step="0.01" min="0">
+      <label>折扣开始 / 结束（选填）</label>
+      <div style="display:flex;gap:8px;">
+        <input class="admin-input" id="pSaleStart" type="datetime-local">
+        <input class="admin-input" id="pSaleEnd" type="datetime-local">
+      </div>
+      <label>商品图片（选填，不上传则只显示商品名称）</label>
+      <img class="qr-preview" id="pImagePreview" src="" hidden style="width:100%;height:120px;object-fit:cover;">
+      <input type="file" id="pImageFile" accept="image/*">
+      <label>附加图片（多选，详情页相册）</label>
+      <div id="pImagesList" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+      <input type="file" id="pImagesFile" accept="image/*" multiple>
+      <label>备注</label>
+      <input class="admin-input" id="pRemark" type="text" placeholder="如：查询余量方式">
+      <label>商品详情（选填，支持HTML，显示在详情页左侧）</label>
+      <textarea class="admin-input" id="pDetail" rows="6" placeholder="可填写套餐说明、流量规则、使用方法等，支持 HTML 标签（如 &lt;p&gt;、&lt;img&gt;、&lt;ul&gt;）" style="resize:vertical;font-family:var(--font-body);"></textarea>
+      <label>排序（数字越小越靠前）</label>
+      <input class="admin-input" id="pSort" type="number" value="0">
+      <label class="checkbox-row"><input type="checkbox" id="pHot"> 热卖标记</label>
+      <label class="checkbox-row"><input type="checkbox" id="pRecommend"> 推荐标记</label>
+      <label class="checkbox-row"><input type="checkbox" id="pStatus" checked> 立即上架</label>
+      <button class="confirm-btn" id="saveProductBtn">保存</button>
+    </div></div>
+  </div>
+</div>
+
+<!-- 公告编辑弹窗 -->
+<div class="modal-mask" id="noticeModal" hidden>
+  <div class="modal"><div class="modal-scroll">
+    <h3 class="modal-title" id="noticeModalTitle">新增公告</h3>
+    <div class="edit-form">
+      <label>标题</label>
+      <input class="admin-input" id="nTitle" type="text">
+      <label>内容</label>
+      <textarea class="admin-input" id="nContent" rows="4" style="resize:vertical;"></textarea>
+      <label>排序（数字越小越靠前）</label>
+      <input class="admin-input" id="nSort" type="number" value="0">
+      <label class="checkbox-row"><input type="checkbox" id="nEnabled" checked> 启用（首页轮播显示）</label>
+      <button class="confirm-btn" id="saveNoticeBtn">保存</button>
+    </div></div>
+  </div>
+</div>
+
+<!-- 文章编辑弹窗 -->
+<div class="modal-mask" id="articleModal" hidden>
+  <div class="modal"><div class="modal-scroll">
+    <h3 class="modal-title" id="articleModalTitle">新增文章</h3>
+    <div class="edit-form">
+      <label>标题</label>
+      <input class="admin-input" id="aTitle" type="text">
+      <label>摘要</label>
+      <textarea class="admin-input" id="aSummary" rows="2" style="resize:vertical;"></textarea>
+      <label>封面图（选填）</label>
+      <img class="qr-preview" id="aCoverPreview" src="" hidden style="width:100%;height:120px;object-fit:cover;">
+      <input type="file" id="aCoverFile" accept="image/*">
+      <label>正文（支持HTML）</label>
+      <textarea class="admin-input" id="aContent" rows="10" style="resize:vertical;font-family:var(--font-body);"></textarea>
+      <label class="checkbox-row"><input type="checkbox" id="aEnabled" checked> 发布</label>
+      <button class="confirm-btn" id="saveArticleBtn">保存</button>
+    </div></div>
+  </div>
+</div>
+
+<!-- 优惠码编辑弹窗 -->
+<div class="modal-mask" id="couponModal" hidden>
+  <div class="modal"><div class="modal-scroll">
+    <h3 class="modal-title" id="couponModalTitle">新增优惠码</h3>
+    <div class="edit-form">
+      <label>优惠码</label>
+      <input class="admin-input" id="cCode" type="text" placeholder="如 SIMSIM2026">
+      <label>折扣率（0.90 = 9折）</label>
+      <input class="admin-input" id="cRate" type="number" step="0.01" min="0.01" max="1" value="0.90">
+      <label>限用次数（0=不限）</label>
+      <input class="admin-input" id="cMaxUses" type="number" min="0" value="0">
+      <label>最低消费门槛（0=无门槛）</label>
+      <input class="admin-input" id="cMinAmount" type="number" step="0.01" min="0" value="0">
+      <label>过期时间（选填）</label>
+      <input class="admin-input" id="cExpire" type="datetime-local">
+      <label class="checkbox-row"><input type="checkbox" id="cEnabled" checked> 启用</label>
+      <button class="confirm-btn" id="saveCouponBtn">保存</button>
+    </div></div>
+  </div>
+</div>
+
+<!-- 轮播图编辑弹窗 -->
+<div class="modal-mask" id="bannerModal" hidden>
+  <div class="modal"><div class="modal-scroll">
+    <h3 class="modal-title" id="bannerModalTitle">新增轮播图</h3>
+    <div class="edit-form">
+      <label>图片（建议 1200×300）</label>
+      <img class="qr-preview" id="bImagePreview" src="" hidden style="width:100%;height:100px;object-fit:cover;">
+      <input type="file" id="bImageFile" accept="image/*">
+      <label>点击跳转链接（选填）</label>
+      <input class="admin-input" id="bLink" type="text" placeholder="如 /product.html?id=1">
+      <label>排序（数字越小越靠前）</label>
+      <input class="admin-input" id="bSort" type="number" value="0">
+      <label class="checkbox-row"><input type="checkbox" id="bEnabled" checked> 启用</label>
+      <button class="confirm-btn" id="saveBannerBtn">保存</button>
+    </div></div>
+  </div>
+</div>
+
+<!-- 订单时间线弹窗 -->
+<div class="modal-mask" id="timelineModal" hidden>
+  <div class="modal"><div class="modal-scroll">
+    <h3 class="modal-title">订单时间线</h3>
+    <div id="timelineBody" class="timeline"></div>
+  </div></div>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='18' width='4' height='10' rx='2' fill='%234ce0b3'/><rect x='11' y='12' width='4' height='16' rx='2' fill='%234ce0b3'/><rect x='18' y='6' width='4' height='22' rx='2' fill='%234ce0b3'/><rect x='25' y='2' width='4' height='26' rx='2' fill='%235ee1e6'/></svg>">
+<title>Yoouki 通信卡商城 · 香港/海外流量卡 eSIM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="shop-body">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">YOOUKI<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="main-nav">
+      <a href="/" class="active">🏠 首页</a>
+      <a href="blog.html">📝 博客</a>
+      <a href="notice.html">🪧 公告</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="ghost-link" href="simple/order-search.html">查询订单</a>
+      <a class="contact-btn" id="whatsappLink" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="contact-btn tg" id="telegramLink" href="https://t.me/qiuye_x" target="_blank" rel="noopener">TG</a>
+    </div>
+  </div>
+</header>
+
+<!-- 公告轮播 -->
+<div class="notice-bar" id="noticeBar" hidden>
+  <span class="notice-tag">🪧 公告</span>
+  <div class="notice-viewport">
+    <a class="notice-item" id="noticeItem" href="notice.html"></a>
+  </div>
+  <a class="notice-more" href="notice.html">全部 ›</a>
+</div>
+
+<!-- 首页轮播图 -->
+<div class="banner-wrap">
+  <div class="banner-carousel" id="bannerCarousel" hidden>
+    <a class="banner-slide" id="bannerSlide" href="#" target="_self">
+      <img id="bannerImg" src="" alt="banner">
+    </a>
+    <div class="banner-dots" id="bannerDots"></div>
+  </div>
+</div>
+
+<div class="shop-layout">
+  <!-- 左侧：搜索 + 分类 -->
+  <aside class="shop-side">
+    <div class="side-search">
+      <input type="search" id="searchInput" placeholder="搜索商品名称 / 规格">
+    </div>
+    <div class="side-cats" id="sideCats"></div>
+  </aside>
+
+  <!-- 右侧：商品 -->
+  <main class="shop-main" id="catalog">
+    <div class="loading" id="loading">正在加载商品…</div>
+    <div id="catalogBody"></div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="brand-name footer-brand">YOOUKI<span class="brand-dot">.</span></div>
+      <p class="footer-note">香港仓储中转 · 全球快递 DHL / FedEx / UPS / EMS · 顺丰当日发货截止 20:00（到付）</p>
+    </div>
+    <div class="footer-contact">
+      <p>有问题请联系 WhatsApp / Telegram</p>
+      <a id="whatsappLinkFooter" href="#" target="_blank" rel="noopener" class="footer-whatsapp">+64 220950619</a>
+      <a id="telegramLinkFooter" href="https://t.me/qiuye_x" target="_blank" rel="noopener" class="footer-whatsapp" style="margin-left:20px;">@qiuye_x</a>
+    </div>
+  </div>
+</footer>
+
+<!-- 购买弹窗 -->
+<div class="modal-mask" id="orderModal" hidden>
+  <div class="modal">
+    <div id="modalStepSelect">
+      <div class="modal-img-wrap" id="modalImgWrap" hidden>
+        <img id="modalProductImg" src="" alt="">
+      </div>
+      <h3 class="modal-title" id="modalProductName">商品名称</h3>
+      <p class="modal-price" id="modalProductPrice">¥0</p>
+      <p class="modal-label">购买数量</p>
+      <div class="qty-stepper">
+        <button type="button" class="qty-btn" id="qtyMinus">−</button>
+        <input class="qty-input" id="qtyInput" type="number" min="1" max="999" value="1">
+        <button type="button" class="qty-btn" id="qtyPlus">+</button>
+      </div>
+      <p class="modal-label">收货人姓名 <span class="req">*</span></p>
+      <input class="contact-input" id="buyerNameInput" type="text" placeholder="请输入真实姓名">
+      <p class="modal-label">手机号 <span class="req">*</span></p>
+      <input class="contact-input" id="buyerPhoneInput" type="tel" placeholder="请输入手机号">
+      <p class="modal-label">详细收货地址 <span class="req">*</span></p>
+      <textarea class="contact-input" id="buyerAddressInput" rows="2" placeholder="省市区 + 详细地址" style="resize:vertical;"></textarea>
+      <p class="modal-label">选择支付方式</p>
+      <div class="pay-methods">
+        <button class="pay-btn" data-method="ALIPAY"><span class="pay-icon">支</span>支付宝</button>
+        <button class="pay-btn" data-method="WECHAT"><span class="pay-icon">微</span>微信支付</button>
+      </div>
+      <p class="modal-label">优惠码（选填）</p>
+      <input class="contact-input" id="couponInput" type="text" placeholder="有优惠码就填这里">
+      <p class="modal-label">联系方式（选填，方便对账更快到账）</p>
+      <input class="contact-input" id="contactInput" type="text" placeholder="WhatsApp / 微信号 / 邮箱">
+      <p class="info-notice">⚠️ 如手机号、地址等信息填写错误，请第一时间联系我们进行修改。TG咨询：<a href="https://t.me/qiuye_x" target="_blank" rel="noopener">@qiuye_x</a></p>
+      <button class="confirm-btn" id="confirmOrderBtn">生成订单</button>
+    </div>
+
+    <div id="modalStepPay" hidden>
+      <h3 class="modal-title">请扫码支付</h3>
+      <p class="order-no">订单号：<span id="payOrderNo"></span></p>
+      <p class="modal-price" id="payAmount">¥0</p>
+      <div class="qr-wrap">
+        <img id="payQrImg" src="" alt="收款二维码" class="qr-img">
+        <p class="qr-fallback" id="qrFallback" hidden>商家暂未上传该方式收款码，请直接通过 WhatsApp 联系确认付款方式</p>
+      </div>
+      <p class="pay-tip">扫码付款后，请将付款截图 + 订单号通过 WhatsApp 发给我们，核实后尽快为您发货 / 开通</p>
+      <a id="payWhatsappBtn" href="#" target="_blank" rel="noopener" class="confirm-btn whatsapp-confirm">通过 WhatsApp 发送付款凭证</a>
+      <a id="payTgBtn" href="https://t.me/qiuye_x" target="_blank" rel="noopener" class="confirm-btn" style="background:linear-gradient(135deg,#2aabee,#229ed9);color:#fff;margin-top:12px;">通过 Telegram 发送付款凭证</a>
+      <button class="confirm-btn" id="paidBtn" style="margin-top:12px;background:var(--bg);color:var(--text);border:1px solid var(--border);">我已完成支付</button>
+    </div>
+
+    <div id="modalStepWaiting" hidden>
+      <div class="success-icon">⏳</div>
+      <h3 class="modal-title" style="text-align:center;">等待商家确认</h3>
+      <p class="pay-tip" style="text-align:center;">请在微信/支付宝账单截图，发送给商家确认</p>
+      <div class="order-copy-box">
+        <span class="order-copy-label">订单号</span>
+        <span class="order-copy-value" id="waitingOrderNo" title="点击复制"></span>
+      </div>
+      <p class="copy-toast" id="waitingCopyToast" hidden>复制成功</p>
+      <p class="pay-tip" style="text-align:center;color:var(--accent);font-weight:600;" id="waitingStatus">🔄 自动检测中，请稍候…</p>
+      <button class="confirm-btn" id="manualCheckBtn" style="margin-top:12px;background:var(--bg);color:var(--text);border:1px solid var(--border);">手动查询订单状态</button>
+    </div>
+
+    <div id="modalStepSuccess" hidden>
+      <div class="success-icon">✅</div>
+      <h3 class="modal-title" style="text-align:center;">支付成功</h3>
+      <p class="pay-tip" style="text-align:center;margin-bottom:16px;">您的订单已提交，我们将尽快为您发货 / 开通</p>
+      <div class="order-copy-box">
+        <span class="order-copy-label">订单号</span>
+        <span class="order-copy-value" id="successOrderNo" title="点击复制"></span>
+      </div>
+      <p class="copy-toast" id="copyToast" hidden>复制成功</p>
+      <p class="pay-tip" style="text-align:center;margin-top:12px;">顺丰发货截止每日 20:00（到付），发货后可在「查询订单」查看快递进度</p>
+      <button class="confirm-btn" id="closeModalBtn">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

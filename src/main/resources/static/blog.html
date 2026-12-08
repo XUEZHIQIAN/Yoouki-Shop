@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>博客 · Yoouki 通信卡商城</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="shop-body">
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">YOOUKI<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="main-nav">
+      <a href="/">🏠 首页</a>
+      <a href="blog.html" class="active">📝 博客</a>
+      <a href="notice.html">🪧 公告</a>
+    </nav>
+    <div class="topbar-right">
+      <a class="ghost-link" href="simple/order-search.html">查询订单</a>
+    </div>
+  </div>
+</header>
+
+<main class="content-page">
+  <div class="content-head">
+    <div>
+      <h1 class="content-title">博客</h1>
+      <p class="content-sub">最新文章和使用教程</p>
+    </div>
+    <input class="content-search" id="blogSearch" type="search" placeholder="搜索文章标题…">
+  </div>
+  <div class="blog-grid" id="blogGrid"></div>
+  <div class="loading" id="blogLoading">正在加载文章…</div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="brand-name footer-brand">YOOUKI<span class="brand-dot">.</span></div>
+    <p class="footer-note">© Yoouki 通信卡商城</p>
+  </div>
+</footer>
+
+<script src="js/blog.js"></script>
+</body>
+</html>
