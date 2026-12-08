@@ -676,9 +676,10 @@
           '<td><span class="info-cell">' + escapeHtml(buyerBrief) +
             '<span class="info-tooltip">' + escapeHtml(buyerInfo).replace(/\n/g, '<br>') + '<br><small>点击复制</small></span>' +
           '</span></td>' +
-          '<td><input class="tracking-input" id="tracking_' + o.id + '" value="' + escapeHtml(o.trackingNo || '') + '" placeholder="快递单号">' +
-            '<button class="table-btn" data-action="copyTracking" data-id="' + o.id + '" title="复制单号"></button>' +
-            '<button class="table-btn" data-action="queryTracking" data-id="' + o.id + '" title="查件">🔍</button></td>' +
+          '<td><div class="track-cell">' +
+            '<input class="tracking-input" id="tracking_' + o.id + '" value="' + escapeHtml(o.trackingNo || '') + '" placeholder="快递单号" title="点击复制单号">' +
+            '<button class="track-query" data-action="queryTracking" data-id="' + o.id + '" title="查询快递">🔍</button>' +
+          '</div></td>' +
           '<td><input class="tracking-input" id="note_' + o.id + '" value="' + escapeHtml(o.adminNote || '') + '" placeholder="备注" style="width:100px;"></td>' +
           '<td><span class="status-tag ' + statusClass[o.payStatus] + '">' + statusLabel[o.payStatus] + '</span></td>' +
           '<td class="o-time">' + (o.createTime || '').replace('T', ' ') + '</td>' +
@@ -702,6 +703,16 @@
       span.addEventListener('click', function () {
         copyToClipboard(span.textContent);
         showToast('订单号已复制');
+      });
+    });
+
+    // 快递单号输入框：点击即复制单号
+    el('orderTableBody').querySelectorAll('.tracking-input').forEach(function (inp) {
+      inp.addEventListener('click', function () {
+        if (inp.value.trim()) {
+          copyToClipboard(inp.value.trim());
+          showToast('快递单号已复制');
+        }
       });
     });
 

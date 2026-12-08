@@ -296,3 +296,13 @@
 .tl-time { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
 .product-row { cursor: grab; }
 .product-row.dragging { opacity: 0.4; background: rgba(14,164,114,0.08); }
+
+/* 快递单号单元格：单行、输入框+查询按钮并排 */
+.track-cell { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.track-cell .tracking-input { width: 150px; flex: none; cursor: copy; }
+.track-query {
+  flex: none; width: 30px; height: 30px; padding: 0;
+  background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+  font-size: 14px; cursor: pointer; line-height: 1;
+}
+.track-query:hover { border-color: var(--accent); }
