@@ -42,7 +42,7 @@ mybatis-plus:
 # 自定义配置
 yoouki:
   # JWT 密钥，部署前务必修改成随机字符串
-  jwt-secret: "yoouki-shop-please-change-this-secret-key-before-deploy-123456"
+  jwt-secret: "2361fc92807fc879eb5a206734bf8b0482f8741c9415b19702603dae648bff4a8e46a6634b286c52b732e1967a9d7dfb"
   jwt-expire-hours: 12
   # 隐藏管理员入口路径片段，部署前建议自己改一个不容易猜到的值
   admin-entry: "x7q9k2"
