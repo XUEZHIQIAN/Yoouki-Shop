@@ -3,6 +3,7 @@
   var USER_KEY = 'yoouki_admin_user';
 
   var state = { series: [], products: [], editingId: null };
+  var loadedTabs = {};
 
   var el = function (id) { return document.getElementById(id); };
 
@@ -17,6 +18,8 @@
         logout();
         throw new Error('登录已过期');
       }
+      // 任何写操作成功后，使其它页签缓存失效，下次打开重新拉取
+      if (options.method && options.method !== 'GET' && res.ok) loadedTabs = {};
       return res;
     });
   }
@@ -103,26 +106,35 @@
       document.querySelectorAll('.admin-nav-item').forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
       document.querySelectorAll('.admin-panel').forEach(function (p) { p.hidden = true; });
-      el('panel-' + btn.getAttribute('data-tab')).hidden = false;
+      var tab = btn.getAttribute('data-tab');
+      el('panel-' + tab).hidden = false;
+      ensureTab(tab);
     });
   });
 
   function loadAll() {
+    loadedTabs = { statistics: true };
     loadStatistics();
-    loadSeries();
-    loadProducts();
-    loadOrders();
-    loadOrderBadge();
-    loadSettings();
-    loadNotices();
-    loadArticles();
-    loadCoupons();
-    loadLogs();
-    loadCustomers();
-    loadBanners();
-    loadBackups();
     loadTrend(7);
-    loadPaymentConfig();
+    loadOrderBadge();
+  }
+
+  // 页签懒加载：打开时才拉取该页签数据，减少首屏并发请求
+  function ensureTab(tab) {
+    if (loadedTabs[tab]) return;
+    loadedTabs[tab] = true;
+    if (tab === 'statistics') { loadStatistics(); loadTrend(7); }
+    else if (tab === 'products') { loadSeries(); loadProducts(); loadSettings(); }
+    else if (tab === 'series') { loadSeries(); }
+    else if (tab === 'orders') { loadOrders(); }
+    else if (tab === 'notices') { loadNotices(); }
+    else if (tab === 'articles') { loadArticles(); }
+    else if (tab === 'coupons') { loadCoupons(); }
+    else if (tab === 'logs') { loadLogs(); }
+    else if (tab === 'customers') { loadCustomers(); }
+    else if (tab === 'banners') { loadBanners(); }
+    else if (tab === 'backups') { loadBackups(); }
+    else if (tab === 'payment') { loadPaymentConfig(); }
   }
 
   // ---------- 数据统计 ----------
@@ -370,7 +382,11 @@
       btn.addEventListener('click', function () {
         var id = Number(btn.getAttribute('data-id'));
         var action = btn.getAttribute('data-action');
-        if (action === 'edit') openProductModal(findProduct(id));
+        if (action === 'edit') {
+          getJson('/api/admin/products/' + id).then(function (r) {
+            if (r.code === 200) openProductModal(r.data);
+          });
+        }
         if (action === 'clone') {
           postJson('/api/admin/products/' + id + '/clone', {}).then(function (res) {
             if (res.code !== 200) { alert(res.message); return; }

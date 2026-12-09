@@ -68,9 +68,20 @@ public class ProductService {
         return product;
     }
 
-    /** 管理端：所有商品（含下架） */
+    /** 管理端：所有商品（含下架，瘦身列表） */
     public List<Product> listAllForAdmin() {
-        return productMapper.listAllWithSeries();
+        return productMapper.listAllSlim();
+    }
+
+    /** 管理端：单个商品全量（含 detail/images，编辑弹窗用） */
+    public Product getForAdmin(Long id) {
+        Product p = productMapper.selectById(id);
+        if (p == null) throw new BizException("商品不存在");
+        if (p.getSeriesId() != null) {
+            ProductSeries s = seriesMapper.selectById(p.getSeriesId());
+            if (s != null) p.setSeriesName(s.getName());
+        }
+        return p;
     }
 
     public List<ProductSeries> listSeries() {

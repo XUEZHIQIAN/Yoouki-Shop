@@ -25,6 +25,11 @@ public class AdminProductController {
         return Result.ok(productService.listAllForAdmin());
     }
 
+    @GetMapping("/products/{id}")
+    public Result<Product> get(@PathVariable Long id) {
+        return Result.ok(productService.getForAdmin(id));
+    }
+
     @GetMapping("/series")
     public Result<List<ProductSeries>> series() {
         return Result.ok(productService.listSeries());

@@ -35,4 +35,12 @@ public interface ProductMapper extends BaseMapper<Product> {
             "LEFT JOIN product_series s ON p.series_id = s.id " +
             "ORDER BY s.sort_order ASC, p.sort_order ASC, p.id ASC")
     List<Product> listAllWithSeries();
+
+    /** 管理端列表瘦身版：不返回 detail / images 大字段 */
+    @Select("SELECT p.id, p.series_id, p.name, p.spec, p.price, p.status, p.sort_order, " +
+            "p.image_url, p.remark, p.sales_count, p.stock, p.is_hot, p.is_recommend, " +
+            "p.sale_price, p.sale_start, p.sale_end, s.name AS series_name " +
+            "FROM product p LEFT JOIN product_series s ON p.series_id = s.id " +
+            "ORDER BY s.sort_order ASC, p.sort_order ASC, p.id ASC")
+    List<Product> listAllSlim();
 }
